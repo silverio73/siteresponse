@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Silvério Oliveira | Programador Web Vivo ⚡</title>
+    
+    <!-- Fontes e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body data-theme="light">
+    <!-- Partículas animadas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">CV descarregado!</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo animate__animated animate__pulse animate__infinite">SO</div>
+
+                <!-- Menu Desktop -->
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link">Início</a>
+                    <a href="#about" class="nav-link">Sobre</a>
+                    <a href="#skills" class="nav-link">Habilidades</a>
+                    <a href="#projects" class="nav-link">Projetos</a>
+                    <a href="#contact" class="nav-link">Contacto</a>
+                </nav>
+
+                <!-- Controles de Tema -->
+                <div class="theme-controls">
+                    <div class="color-picker">
+                        <div class="color-option active" style="background: #4361ee;" onclick="setTheme('light')"></div>
+                        <div class="color-option" style="background: #0f172a;" onclick="setTheme('dark')"></div>
+                        <div class="color-option" style="background: #0891b2;" onclick="setTheme('ocean')"></div>
+                        <div class="color-option" style="background: #059669;" onclick="setTheme('forest')"></div>
+                        <div class="color-option" style="background: #ea580c;" onclick="setTheme('sunset')"></div>
+                    </div>
+                    <button class="theme-btn" onclick="randomTheme()">
+                        <i class="fas fa-magic"></i>
+                    </button>
+                </div>
+
+                <!-- Menu Hamburger -->
+                <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="nav-link" onclick="closeMobileMenu()">Início</a>
+        <a href="#about" class="nav-link" onclick="closeMobileMenu()">Sobre</a>
+        <a href="#skills" class="nav-link" onclick="closeMobileMenu()">Habilidades</a>
+        <a href="#projects" class="nav-link" onclick="closeMobileMenu()">Projetos</a>
+        <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contacto</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i class="fas fa-bolt"></i> Disponível para novos projetos
+                    </span>
+                    <h1 class="hero-title">
+                        Olá, eu sou <br>
+                        <span class="hero-highlight">Silvério Oliveira</span>
+                    </h1>
+                    <p class="hero-text">
+                        Programador web especializado em sistemas de gestão, 
+                        e-commerce e aplicações personalizadas em Maputo.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Anos Exp</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Projetos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Clientes</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Contratar-me
+                        </a>
+                        <button class="btn btn-outline" onclick="downloadCV()">
+                            <i class="fas fa-download"></i> Download CV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="profile-container">
+                        <img src="./robô.jpg" alt="Silvério Oliveira" class="profile-img">
+                        <div class="profile-badge">
+                            <i class="fas fa-code"></i> Código é poesia
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack">
+                        <div class="tech-icon" style="--i:1"><i class="fab fa-js"></i></div>
+                        <div class="tech-icon" style="--i:2"><i class="fab fa-react"></i></div>
+                        <div class="tech-icon" style="--i:3"><i class="fab fa-node"></i></div>
+                        <div class="tech-icon" style="--i:4"><i class="fab fa-python"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="about" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">QUEM SOU</span>
+                <h2 class="section-title">Sobre Mim</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 30px;">
+                    <i class="fas fa-quote-left" style="color: var(--accent); opacity: 0.5; font-size: 2rem; margin-right: 10px;"></i>
+                    Sou programador web apaixonado por criar soluções que simplificam 
+                    a vida das pessoas e impulsionam negócios.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    Atualmente moro no <strong style="color: var(--accent);">Bairro Triunfo, Maputo</strong>, 
+                    e estou disponível para novos desafios e projetos interessantes.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">MINHAS CAPACIDADES</span>
+                <h2 class="section-title">Habilidades</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-code"></i></div>
+                    <h3 class="skill-title">Front-end</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">HTML5/CSS3</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-server"></i></div>
+                    <h3 class="skill-title">Back-end</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C#</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h3 class="skill-title">Banco de Dados</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-tools"></i></div>
+                    <h3 class="skill-title">Ferramentas</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projects" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">MEU TRABALHO</span>
+                <h2 class="section-title">Projetos</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-store"></i>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Node.js</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sistema de Vendas</h3>
+                        <p class="project-desc">Sistema completo com stock, lucros e relatórios.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link" onclick="showToast('Demo em breve!')">
+                                <i class="fas fa-eye"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="window.open('https://github.com/stoliveira73')">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-tshirt"></i>
+                        <div class="project-tags">
+                            <span class="project-tag">Vue.js</span>
+                            <span class="project-tag">Django</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">E-commerce</h3>
+                        <p class="project-desc">Loja virtual completa com pagamentos integrados.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link" onclick="showToast('Demo em breve!')">
+                                <i class="fas fa-eye"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="window.open('https://github.com/stoliveira73')">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="project-tags">
+                            <span class="project-tag">Next.js</span>
+                            <span class="project-tag">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Agendamentos</h3>
+                        <p class="project-desc">Plataforma de agendamentos em tempo real.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link" onclick="showToast('Demo em breve!')">
+                                <i class="fas fa-eye"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="window.open('https://github.com/stoliveira73')">
+                                <i class="fab fa-github"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">VAMOS TRABALHAR JUNTOS</span>
+                <h2 class="section-title">Contacto</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-detail">
+                            <div class="contact-label">Telefone</div>
+                            <div class="contact-value">845 377 138 / 825 377 138</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-detail">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">stoliveira73@outlook.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-detail">
+                            <div class="contact-label">Localização</div>
+                            <div class="contact-value">Bairro Triunfo, Maputo</div>
+                        </div>
+                    </div>
+                    <!-- <div class="social-links">
+                        <a href="https://github.com/stoliveira73" target="_blank" class="social-link" style="--i:1">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" target="_blank" class="social-link" style="--i:2">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" target="_blank" class="social-link" style="--i:3">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" target="_blank" class="social-link" style="--i:4">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div> -->
+
+
+                                    <!-- Redes Sociais - Coloca onde estão teus ícones -->
+                <div class="social-links">
+                    <!-- GitHub (já tens) -->
+                    <a href="https://github.com/stoliveira73" target="_blank" class="social-link" style="--i:1">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    
+                    <!-- LinkedIn (cria se não tiver) -->
+                    <a href="https://linkedin.com/in/stoliveira73" target="_blank" class="social-link" style="--i:2">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    
+                    <!-- WHATSAPP - Direto para conversa -->
+                    <a href="https://wa.me/258845377138?text=Olá%20Silvério%2C%20vi%20teu%20portfólio%20e%20quero%20falar%20contigo" 
+                    target="_blank" 
+                    class="social-link" 
+                    style="--i:3; background: #25D366; color: white;">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+
+
+
+                    <!-- <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+258845377138" style="color: var(--text-primary);">
+                            845 377 138
+                        </a>
+                        <span> / </span>
+                        <a href="https://wa.me/258845377138" target="_blank" style="color: #25D366;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div> -->
+
+
+
+                    
+                    <!-- FACEBOOK - Teu perfil -->
+                    <a href="https://facebook.com/Minha Áfrika" target="_blank" class="social-link" style="--i:4">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    
+                    <!-- Instagram (opcional) -->
+                    <a href="https://instagram.com/SEU_PERFIL" target="_blank" class="social-link" style="--i:5">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
+
+
+                </div>
+
+                <div class="contact-card">
+                    <!-- <form onsubmit="sendMessage(event)">
+                        <input type="text" class="form-control" placeholder="Teu nome" required>
+                        <input type="email" class="form-control" placeholder="Teu email" required>
+                        <textarea class="form-control" placeholder="Tua mensagem" rows="4" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+                    </form> -->
+
+
+
+
+                    <!-- FORMULÁRIO MAIS SIMPLES DO MUNDO -->
+            <form id="contactForm" onsubmit="sendMessage(event)">
+                <div style="margin-bottom: 15px;">
+                    <input type="text" name="name" class="form-control" placeholder="Teu nome" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <input type="email" name="_replyto" class="form-control" placeholder="Teu email" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" name="subject" class="form-control" placeholder="Assunto" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <textarea name="message" class="form-control" placeholder="Tua mensagem" rows="4" required></textarea>
+                </div>
+                
+                <!-- Escondido: teu email -->
+                <input type="hidden" name="_to" value="stoliveira73@outlook.com">
+                <input type="hidden" name="_subject" value="Novo contacto do portfólio!">
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                </button>
+            </form>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo animate__animated animate__pulse animate__infinite">
+                    Silvério Oliveira
+                </div>
+                <div class="footer-nav">
+                    <a href="#home" class="nav-link">Início</a>
+                    <a href="#about" class="nav-link">Sobre</a>
+                    <a href="#skills" class="nav-link">Habilidades</a>
+                    <a href="#projects" class="nav-link">Projetos</a>
+                    <a href="#contact" class="nav-link">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2025 Silvério Oliveira. Feito com <i class="fas fa-heart"></i> em Maputo, Moçambique</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
